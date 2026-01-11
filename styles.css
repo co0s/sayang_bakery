@@ -1,0 +1,362 @@
+/* VARIABLES & RESET */
+:root {
+    --bg-color: #FDFBF7;
+    --text-color: #4A3B32;
+    --accent-pink: #E6C2BF;
+    --accent-dark: #B08E8B;
+    --contact-bg: #D7CCC8; /* Mocha/Taupe */
+    --card-bg: #FFFFFF;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+    --font-logo: 'Great Vibes', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* TYPOGRAPHY */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 45px 40px 25px; /* Increased top padding to prevent logo clipping */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    margin-top: 0px;
+    background-color: rgba(253, 251, 247, 0.95);
+}
+
+/* LOGO STYLES */
+.logo-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0; /* Removed padding to save space */
+}
+
+.logo-circle-bg {
+    position: absolute;
+    width: 140px; /* Adjusted to span from 'y' to 'e' approx */
+    height: 140px;
+    border: 2px solid var(--text-color);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px rgba(243, 81, 67, 0.6); /* Outer glow only */
+    z-index: 0;
+    background: var(--bg-color); /* Solid Cream (swapped from navbar) */
+}
+
+.logo-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+}
+
+.logo-word {
+    font-family: var(--font-logo);
+    
+    font-size: 2.5rem;
+    color: var(--text-color);
+    /* This text-shadow creates the "masking" effect where the line disappears behind letters */
+    text-shadow: 
+        3px 0 0 var(--bg-color), 
+        -3px 0 0 var(--bg-color),
+        0 3px 0 var(--bg-color),
+        0 -3px 0 var(--bg-color),
+        2px 2px 4px rgba(0,0,0,0.1); 
+        
+}
+
+.logo-icon {
+    font-size: 2rem;
+    color: #C5A059; /* Gold/Wheat color */
+    /* Also mask the icon background just in case */
+    text-shadow: 0 0 5px var(--bg-color);
+}
+
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    /* Background Image: Beautiful Bread, no price tags */
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1549931319-a545dcf3bc73?q=80&w=2000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+    color: #fff;
+}
+
+.hero-content h1 {
+    font-family: var(--font-logo); /* Use the fancy font for main title too */
+    font-size: 5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.hero-content .subtitle {
+    font-size: 1.5rem;
+    font-style: italic;
+    margin-bottom: 20px;
+    font-weight: 300;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+
+.hero-content .description {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    opacity: 0.95;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.btn-main {
+    padding: 15px 40px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 50px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-main:hover {
+    background-color: var(--accent-pink);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0.8;
+    animation: bounce 2s infinite;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.scroll-indicator span {
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+}
+
+/* PRODUCTS SECTION */
+.products {
+    padding: 100px 20px;
+    background-color:rgba(253, 251, 247, 0.95)
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.section-desc {
+    margin-bottom: 60px;
+    color: #888;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+     background-color:rgba(253, 251, 247, 0.95)
+}
+
+.product-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+     background-color:rgba(253, 251, 247, 0.95)
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.img-holder {
+    height: 300px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.card-info {
+    padding: 30px;
+}
+
+.card-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.card-info p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* CONTACTS SECTION */
+.contacts {
+    padding: 100px 20px;
+    background-color: var(--contact-bg); /* New Color */
+    text-align: center;
+    color: var(--text-color);
+}
+
+.contact-text {
+    margin-bottom: 40px;
+    font-size: 1.2rem;
+}
+
+.links-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.contact-btn {
+    padding: 15px 30px;
+    background: #fff;
+    border-radius: 50px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.contact-btn.gofood { color: #EE2737; } /* GoFood Redish */
+.contact-btn.gojek { color: #00AA13; } /* GoJek Green */
+
+.contact-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.social-links a {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.social-links a:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+footer {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 20px;
+}
+
+/* ANIMATIONS */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 3.5rem; }
+    .section-title { font-size: 2rem; }
+    .navbar { padding: 10px 20px; }
+    .logo-text { font-size: 1.8rem; }
+    .logo-circle { width: 45px; height: 45px; }
+    .logo-icon { font-size: 1.2rem; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--accent-dark);
+    border-radius: 6px;
+    border: 3px solid var(--bg-color);
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-color);
+}
